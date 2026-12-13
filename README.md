@@ -1,37 +1,93 @@
-# PassGauge: Password Strength Analyzer
+# SecurePass – Password Strength Analyzer
 
-React + Tailwind CSS frontend, Spring Boot backend.
+A secure web application to analyze, generate, and manage password strength.
 
-## Database (MySQL 8+)
-The backend uses MySQL. Tables are created automatically on first start.
+## Tech Stack
 
-    # 1. Start MySQL, then (optional) create the database yourself:
-    mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS password_analyzer CHARACTER SET utf8mb4;"
-    # 2. Set your credentials (defaults: user root, password root, host localhost:3306)
-    export DB_USER=root DB_PASSWORD=your_password
+- **Frontend:** React, Vite, Tailwind CSS
+- **Backend:** Java, Spring Boot
+- **Database:** MySQL 8+
+- **Authentication:** Spring Security, JWT, BCrypt
 
-Optional overrides: DB_HOST, DB_PORT, DB_NAME.
+## Features
 
-## Run the backend (Java 17+, Maven)
-    cd backend
-    mvn spring-boot:run          # http://localhost:8080
+- Password strength analysis
+- Secure password generator
+- Password security tips
+- User registration and login
+- User profile and dashboard
+- Password analysis history
+- Contact form
+- Password breach checking
 
-## Run the frontend (Node 18+)
-    cd frontend
-    npm install
-    npm run dev                  # http://localhost:5173 (proxies /api to :8080)
+## Project Structure
 
-## Accounts
-Register and log in at /register and /login. The API issues a signed JWT (24h) that the
-frontend sends as `Authorization: Bearer ...`. Passwords are hashed with BCrypt.
-Set a real secret before deploying: `export JWT_SECRET="a-random-string-of-32-or-more-characters"`.
+```text
+password-strength-analyzer/
+├── backend/
+│   ├── src/
+│   └── pom.xml
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+└── README.md
+```
 
-## Privacy design
-Passwords are analyzed and generated only in the browser. The API stores
-score, label and length (History) and contact messages. It never receives a password.
+## Database Setup
 
-## API
-- POST /api/auth/register, POST /api/auth/login
-- GET/PUT/DELETE /api/auth/me, PUT /api/auth/password   (JWT required)
-- GET/POST/DELETE /api/history   (JWT required)
-- POST /api/contact
+The project uses MySQL.
+
+Create the database:
+
+```sql
+CREATE DATABASE password_analyzer;
+```
+
+Configure your database credentials using environment variables.
+
+## Run Backend
+
+Requirements: Java 17+ and Maven.
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+Backend runs at:
+
+`http://localhost:8080`
+
+## Run Frontend
+
+Requirements: Node.js 18+.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs at:
+
+`http://localhost:5173`
+
+## Security and Privacy
+
+- Password analysis is performed in the browser.
+- Passwords are not stored in the application database.
+- User passwords are hashed using BCrypt.
+- JWT is used for authentication.
+- Database credentials and secret keys should be configured through environment variables.
+
+## Author
+
+**Mohit Goswami**
+
+Bachelor of Computer Applications  
+Sigma University, 2026–27
+
+## License
+
+This project is developed for academic purposes.
